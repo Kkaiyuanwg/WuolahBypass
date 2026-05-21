@@ -1,0 +1,32 @@
+clone:
+  git:
+    image: woodpeckerci/plugin-git
+    settings:
+      tags: true
+
+when:
+  event: push
+  branch: ${CI_REPO_DEFAULT_BRANCH}
+  path: package.json
+
+steps:
+  version:
+    image: alpine/git
+    environment:
+      TOKEN:
+        from_secret: CODEBERG_TOKEN
+    commands:
+      - VERSION=$(grep '"version"' package.json | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/')
+      - |
+        if [ -z "$VERSION" ]; then
+          echo "❌ Error: Could not parse a version pattern from package.json."
+          exit 1
+        fi
+      - TARGET_TAG="v$VERSION"
+      - |
+        if git rev-parse "$TARGET_TAG" >/dev/null 2>&1; then
+          echo "⚠️ Tag $TARGET_TAG already exists. Skipping."
+        else
+          git tag "$TARGET_TAG"
+          git push https://token:$${TOKEN}@codeberg.org/${CI_REPO}.git "$TARGET_TAG"
+        fi
