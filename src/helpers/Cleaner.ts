@@ -51,7 +51,7 @@ const clearTrolah = async (buf: ArrayBuffer, basico: boolean): Promise<ArrayBuff
 
     return res.response!;
   } catch (e) {
-    alert("¡No se pudo obtener el PDF de TrolahCleaner, usando PDF original!\nConsulta https://github.com/pablouser1/WuolahExtra para más información");
+    alert("¡No se pudo obtener el PDF de TrolahCleaner, usando PDF original!\nConsulta https://codeberg.org/ferreiro/WuolahExtra para más información");
     return buf;
   }
 }

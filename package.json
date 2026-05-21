@@ -3,7 +3,7 @@
   "displayName": "WuolahExtra",
   "description": "UserScript para Wuolah",
   "version": "1.5.15",
-  "homepage": "https://github.com/pablouser1/WuolahExtra",
+  "homepage": "https://codeberg.org/ferreiro/WuolahExtra",
   "license": "MIT",
   "author": "Pablo Ferreiro",
   "type": "module",

@@ -9,6 +9,6 @@
     "GM.xmlHttpRequest",
     "unsafeWindow"
   ],
-  "downloadURL": "https://github.com/pablouser1/WuolahExtra/releases/latest/download/WuolahExtra.user.js",
-  "updateURL": "https://github.com/pablouser1/WuolahExtra/releases/latest/download/WuolahExtra.user.js"
+  "downloadURL": "https://codeberg.org/ferreiro/WuolahExtra/releases/download/latest/WuolahExtra.user.js",
+  "updateURL": "https://codeberg.org/ferreiro/WuolahExtra/releases/download/latest/WuolahExtra.user.js"
 }
