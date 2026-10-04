@@ -25,12 +25,8 @@ Muestra información para desarrolladores en la consola
 | Método | Estado | Detalles | Config ID | + info |
 | :--: | :--: | :--: | :--: | :--: |
 | GulagCleaner | ✅ | **Activado por defecto**, buenos resultados | gulag | [Source](https://github.com/YM162/gulagcleaner) |
-| TrolahCleaner | ❌ | **AVISO: CÓDIGO CERRADO**, buenos resultados | trolah | [Web](https://trolah.pp.ua) |
 | PDFLib | ❌ | En desarrollo | pdflib | [Source](https://github.com/Hopding/pdf-lib)
 | Ninguno | - | Deshabilita todos los sitemas de eliminación de anuncios | none | -
-
-#### TrolahCleaner no funciona
-Quizás la web está caída, prueba a acceder directamente para comprobarlo.
 
 ### Limpiar UI
 Elimina elementos de la interfaz como patrocinios, enlaces sociales...

@@ -55,11 +55,6 @@ GM_config.init({
       title: "¡Esta función aún está en desarrollo!",
       default: false,
     },
-    trolah_basic: {
-      type: "checkbox",
-      label: "[TrolahCleaner] Activar modo básico",
-      default: false
-    }
   },
   events: {
     init: () => {

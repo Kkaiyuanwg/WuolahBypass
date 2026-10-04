@@ -2,7 +2,6 @@ import { clean_pdf } from "gulagcleaner_wasm";
 import ClearMethods from "../constants/ClearMethods";
 import { PDFDocument } from "pdf-lib";
 import { origcreateObjectURL } from "../originals";
-import xmlRequestPromise from "./BypassRequest";
 
 /**
  * Wrapper para abrir un Blob
@@ -32,31 +31,6 @@ export const openBlob = (obj: Blob, filename: string = "", revokeWhenOpened: boo
 const clearGulag = (buf: ArrayBuffer): ArrayBuffer => {
   const cleaned = clean_pdf(new Uint8Array(buf), false);
   return cleaned.buffer as ArrayBuffer;
-};
-
-const clearTrolah = async (buf: ArrayBuffer, basico: boolean): Promise<ArrayBuffer> => {
-  try {
-    const data = new FormData();
-    data.append('file', new Blob([buf], {
-      type: "application/pdf"
-    }));
-    data.append('modo_basico', basico.toString());
-
-    const res = await xmlRequestPromise({
-      url: 'https://trolah.pp.ua/process_pdf',
-      method: 'POST',
-      data
-    });
-
-    if (res.response === null) {
-      return buf;
-    }
-
-    return res.response as ArrayBuffer;
-  } catch (e) {
-    alert("¡No se pudo obtener el PDF de TrolahCleaner, usando PDF original!\nConsulta https://codeberg.org/ferreiro/WuolahExtra para más información");
-    return buf;
-  }
 };
 
 /**
@@ -92,10 +66,6 @@ const handlePDF = async (origData: ArrayBuffer): Promise<ArrayBuffer> => {
       break;
     case ClearMethods.GULAG:
       data = clearGulag(origData);
-      break;
-    case ClearMethods.TROLAH:
-      const basico = Boolean(GM_config.get("trolah_basic"));
-      data = await clearTrolah(origData, basico);
       break;
     case ClearMethods.NONE:
       data = origData;
