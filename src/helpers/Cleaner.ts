@@ -6,6 +6,7 @@ import xmlRequestPromise from "./BypassRequest";
 
 /**
  * Wrapper para abrir un Blob
+ *
  * @param obj Blob ya listo para descargar
  * @param filename Nombre del fichero, opcional
  * @param revokeWhenOpened Elimina la referencia al blob al abrirlo, liberando memoria
@@ -25,10 +26,12 @@ export const openBlob = (obj: Blob, filename: string = "", revokeWhenOpened: boo
 
 /**
  * Limpia el documento usando el método GulagCleaner
+ *
  * @param buf Buffer de documento sin limpiar
  */
 const clearGulag = (buf: ArrayBuffer): ArrayBuffer => {
-  return clean_pdf(new Uint8Array(buf), false);
+  const cleaned = clean_pdf(new Uint8Array(buf), false);
+  return cleaned.buffer as ArrayBuffer;
 };
 
 const clearTrolah = async (buf: ArrayBuffer, basico: boolean): Promise<ArrayBuffer> => {
@@ -49,16 +52,18 @@ const clearTrolah = async (buf: ArrayBuffer, basico: boolean): Promise<ArrayBuff
       return buf;
     }
 
-    return res.response!;
+    return res.response as ArrayBuffer;
   } catch (e) {
     alert("¡No se pudo obtener el PDF de TrolahCleaner, usando PDF original!\nConsulta https://codeberg.org/ferreiro/WuolahExtra para más información");
     return buf;
   }
-}
+};
 
 /**
  * Limpia el documento usando el método PDFLib
+ *
  * @param buf Buffer de documento sin limpiar
+ *
  * @todo Limpiar todo correctamente
  */
 const clearPDFLib = async (buf: ArrayBuffer): Promise<ArrayBuffer> => {
@@ -67,17 +72,19 @@ const clearPDFLib = async (buf: ArrayBuffer): Promise<ArrayBuffer> => {
   doc.removePage(0);
   // Guardar
   const data = await doc.save();
-  return data;
+  return data.buffer as ArrayBuffer;
 };
 
 /**
  * Procesa un PDF usando un método de limpieza
+ *
  * @param origData PDF sin procesar
+ *
  * @returns `ArrayBuffer` con el PDF procesado
  */
 const handlePDF = async (origData: ArrayBuffer): Promise<ArrayBuffer> => {
   // Elegimos método de limpieza
-  let data: BlobPart;
+  let data: ArrayBuffer;
   const clearMethod = GM_config.get("clear_pdf").toString();
   switch (clearMethod) {
     case ClearMethods.PDFLIB:
@@ -87,8 +94,8 @@ const handlePDF = async (origData: ArrayBuffer): Promise<ArrayBuffer> => {
       data = clearGulag(origData);
       break;
     case ClearMethods.TROLAH:
-      const basico = GM_config.get("trolah_basic");
-      data = await clearTrolah(origData, basico.valueOf() as boolean);
+      const basico = Boolean(GM_config.get("trolah_basic"));
+      data = await clearTrolah(origData, basico);
       break;
     case ClearMethods.NONE:
       data = origData;
