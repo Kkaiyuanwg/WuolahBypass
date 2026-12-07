@@ -20,7 +20,7 @@ Para usar este programa necesitas un gestor de userscripts (por ejemplo, [Violen
 * Forzar modo oscuro
 
 ## Instalación
-Una vez hayas descargado tu gestor de userscripts, descarga el script desde la sección de [Releases](https://github.com/pablouser1/WuolahExtra/releases), ¡y listo!
+Una vez hayas descargado tu gestor de userscripts, descarga el script desde la sección de [Releases](https://codeberg.org/ferreiro/WuolahExtra/releases), ¡y listo!
 
 ## Configuración
 Puedes acceder a la configuración del script desde tu gestor de userscripts en el icono de tu barra de herramientas ([más info](https://wiki.greasespot.net/Greasemonkey_Manual:Monkey_Menu#The_Menu))
@@ -32,12 +32,8 @@ Muestra información para desarrolladores en la consola
 | Método | Estado | Detalles | Config ID | + info |
 | :--: | :--: | :--: | :--: | :--: |
 | GulagCleaner | ✅ | **Activado por defecto**, buenos resultados | gulag | [Source](https://github.com/YM162/gulagcleaner) |
-| TrolahCleaner | ❌ | **AVISO: CÓDIGO CERRADO**, buenos resultados | trolah | [Web](https://trolah.pp.ua) |
 | PDFLib | ❌ | En desarrollo | pdflib | [Source](https://github.com/Hopding/pdf-lib)
 | Ninguno | - | Deshabilita todos los sitemas de eliminación de anuncios | none | -
-
-#### TrolahCleaner no funciona
-Quizás la web está caída, prueba a acceder directamente para comprobarlo.
 
 ### Limpiar UI
 Elimina elementos de la interfaz como patrocinios, enlaces sociales...

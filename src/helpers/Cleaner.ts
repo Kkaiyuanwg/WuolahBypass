@@ -2,10 +2,10 @@ import { clean_pdf } from "gulagcleaner_wasm";
 import ClearMethods from "../constants/ClearMethods";
 import { PDFDocument } from "pdf-lib";
 import { origcreateObjectURL } from "../originals";
-import xmlRequestPromise from "./BypassRequest";
 
 /**
  * Wrapper para abrir un Blob
+ *
  * @param obj Blob ya listo para descargar
  * @param filename Nombre del fichero, opcional
  * @param revokeWhenOpened Elimina la referencia al blob al abrirlo, liberando memoria
@@ -25,40 +25,19 @@ export const openBlob = (obj: Blob, filename: string = "", revokeWhenOpened: boo
 
 /**
  * Limpia el documento usando el método GulagCleaner
+ *
  * @param buf Buffer de documento sin limpiar
  */
 const clearGulag = (buf: ArrayBuffer): ArrayBuffer => {
-  return clean_pdf(new Uint8Array(buf), false);
+  const cleaned = clean_pdf(new Uint8Array(buf), false);
+  return cleaned.buffer as ArrayBuffer;
 };
-
-const clearTrolah = async (buf: ArrayBuffer, basico: boolean): Promise<ArrayBuffer> => {
-  try {
-    const data = new FormData();
-    data.append('file', new Blob([buf], {
-      type: "application/pdf"
-    }));
-    data.append('modo_basico', basico.toString());
-
-    const res = await xmlRequestPromise({
-      url: 'https://trolah.pp.ua/process_pdf',
-      method: 'POST',
-      data
-    });
-
-    if (res.response === null) {
-      return buf;
-    }
-
-    return res.response!;
-  } catch (e) {
-    alert("¡No se pudo obtener el PDF de TrolahCleaner, usando PDF original!\nConsulta https://github.com/pablouser1/WuolahExtra para más información");
-    return buf;
-  }
-}
 
 /**
  * Limpia el documento usando el método PDFLib
+ *
  * @param buf Buffer de documento sin limpiar
+ *
  * @todo Limpiar todo correctamente
  */
 const clearPDFLib = async (buf: ArrayBuffer): Promise<ArrayBuffer> => {
@@ -67,17 +46,19 @@ const clearPDFLib = async (buf: ArrayBuffer): Promise<ArrayBuffer> => {
   doc.removePage(0);
   // Guardar
   const data = await doc.save();
-  return data;
+  return data.buffer as ArrayBuffer;
 };
 
 /**
  * Procesa un PDF usando un método de limpieza
+ *
  * @param origData PDF sin procesar
+ *
  * @returns `ArrayBuffer` con el PDF procesado
  */
 const handlePDF = async (origData: ArrayBuffer): Promise<ArrayBuffer> => {
   // Elegimos método de limpieza
-  let data: BlobPart;
+  let data: ArrayBuffer;
   const clearMethod = GM_config.get("clear_pdf").toString();
   switch (clearMethod) {
     case ClearMethods.PDFLIB:
@@ -85,10 +66,6 @@ const handlePDF = async (origData: ArrayBuffer): Promise<ArrayBuffer> => {
       break;
     case ClearMethods.GULAG:
       data = clearGulag(origData);
-      break;
-    case ClearMethods.TROLAH:
-      const basico = GM_config.get("trolah_basic");
-      data = await clearTrolah(origData, basico.valueOf() as boolean);
       break;
     case ClearMethods.NONE:
       data = origData;

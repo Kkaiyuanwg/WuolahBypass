@@ -4,7 +4,6 @@
 enum ClearMethods {
   NONE = "none",
   GULAG = "gulag",
-  TROLAH = "trolah",
   PDFLIB = "pdflib"
 }
 
